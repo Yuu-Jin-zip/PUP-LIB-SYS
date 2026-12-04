@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUP Library Management System - Biñan Campus</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg px-4 py-3 sticky-top shadow navbar-maroon">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+                <img src="https://www.pup.edu.ph/about/images/PUPLogo.png" alt="PUP Logo" width="36" height="36" class="rounded-circle bg-white p-1">
+                <span>PUP LIBRARY <small class="fw-light text-white-50">| Biñan Campus</small></span>
+            </a>
+            <div class="d-flex align-items-center gap-3">
+                <button id="themeToggleBtn" class="btn theme-circle-btn" title="Toggle Theme" type="button">
+                    <i id="themeIcon" class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card-custom p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="position-relative rounded-4 overflow-hidden mb-4 shadow-sm hero-banner">
+                            <img src="https://d1wci53n4f20tv.cloudfront.net/articles/the-best-of-academic-library-design/_1200x700_letterbox_center-center_100_none/Weldon-4.jpg" class="w-100 object-fit-cover" alt="PUP Library Interior" style="height: 250px; filter: brightness(0.9);">
+                        </div>
+                        <h3 class="fw-bold mb-2">Welcome to PUP Library System!</h3>
+                        <p class="text-muted small mb-4">
+                            One sign-in for everyone. Your account type (Student, Faculty, or Library Staff) is detected automatically from your ID.
+                        </p>
+                        <div class="row g-2 mb-4">
+                            <div class="col-6 col-sm-3"><div class="p-3 text-center feature-box"><i class="fa-solid fa-book fa-lg mb-2"></i><div class="small fw-bold">Catalog</div></div></div>
+                            <div class="col-6 col-sm-3"><div class="p-3 text-center feature-box"><i class="fa-solid fa-id-card fa-lg mb-2"></i><div class="small fw-bold">Borrowing</div></div></div>
+                            <div class="col-6 col-sm-3"><div class="p-3 text-center feature-box"><i class="fa-solid fa-clock fa-lg mb-2"></i><div class="small fw-bold">Due Dates</div></div></div>
+                            <div class="col-6 col-sm-3"><div class="p-3 text-center feature-box"><i class="fa-solid fa-peso-sign fa-lg mb-2"></i><div class="small fw-bold">Fines</div></div></div>
+                        </div>
+                        <div class="small text-muted">
+                            <strong>Guidelines:</strong> Up to 3 books at a time, 14-day loans, and a fine of ₱10 per day after the due date.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card-custom p-4 h-100 d-flex flex-column justify-content-center">
+                    <h4 class="fw-bold mb-4 text-center">LOG-IN</h4>
+                    <form id="loginForm" novalidate>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-muted" for="userIdInput">ID NUMBER</label>
+                            <input type="text" id="userIdInput" class="form-control" placeholder="2024-00001-BN-0 or FAC-2024-0001" autocomplete="username">
+                            <div class="small mt-1" id="roleHint" style="min-height: 1.2em; color: var(--pup-red);"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-muted" for="passwordInput">PASSWORD</label>
+                            <input type="password" id="passwordInput" class="form-control" placeholder="••••••••" autocomplete="current-password">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-muted" for="emailInput">WEBMAIL EMAIL</label>
+                            <input type="email" id="emailInput" class="form-control" placeholder="iskolar@iskolarngbayan.pup.edu.ph">
+                        </div>
+                        <div id="formFeedback" class="mb-3 small text-danger d-none"></div>
+                        <button type="submit" class="btn btn-pup w-100 mt-2">SIGN IN</button>
+                        <div class="text-center mt-3">
+                            <small class="text-muted">Don't have an account? <a href="#" id="openSignUpModal" class="text-decoration-none text-primary fw-bold">Sign Up</a></small>
+                        </div>
+                    </form>
+                    <div class="small text-muted mt-4">
+                        <div class="fw-semibold mb-1">Demo accounts (password):</div>
+                        Student: 2024-00547-BN-0 (Yujin12345)<br>
+                        Faculty: FAC-2024-0001 (faculty123)<br>
+                        Librarian: LIB-2024-0001 (librarian123)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-2">
+            <div class="col-md-6">
+                <div class="card-custom p-4">
+                    <h5 class="fw-bold mb-3"><i class="fa-solid fa-clock me-2"></i> Library Hours</h5>
+                    <ul class="list-unstyled mb-0 small">
+                        <li class="d-flex justify-content-between py-2 border-bottom"><span>Monday – Friday</span> <strong>8:00 AM – 8:00 PM</strong></li>
+                        <li class="d-flex justify-content-between py-2 border-bottom"><span>Saturday</span> <strong>9:00 AM – 5:00 PM</strong></li>
+                        <li class="d-flex justify-content-between py-2"><span>Sunday & Holidays</span> <strong class="text-muted">Closed</strong></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card-custom p-4">
+                    <h5 class="fw-bold mb-3"><i class="fa-solid fa-location-dot me-2"></i> PUP Biñan Campus Library</h5>
+                    <p class="small text-muted mb-0">Quick, peaceful, and accessible learning support for all PUP scholars and teaching personnel.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div class="modal fade" id="signUpModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content card-custom border-0">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title fw-bold">CREATE ACCOUNT — PUP LIBRARY</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="signUpForm" novalidate>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-muted">FULL NAME</label>
+                            <input type="text" id="suName" class="form-control" placeholder="Juan Dela Cruz">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-muted">ID NUMBER</label>
+                            <input type="text" id="suId" class="form-control" placeholder="2024-00001-BN-0 or FAC-2024-0003">
+                            <div class="small mt-1" id="suRoleHint" style="min-height: 1.2em; color: var(--pup-red);"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-muted">PUP WEBMAIL / PERSONAL EMAIL</label>
+                            <input type="email" id="suEmail" class="form-control" placeholder="username@iskolarngbayan.pup.edu.ph">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-muted">PASSWORD</label>
+                            <input type="password" id="suPassword" class="form-control" placeholder="At least 6 characters">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-muted">CONFIRM PASSWORD</label>
+                            <input type="password" id="suConfirm" class="form-control">
+                        </div>
+                        <div id="suFeedback" class="mb-3 small text-danger d-none"></div>
+                        <button type="submit" class="btn btn-pup w-100">Create Account</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Modal -->
+    <div class="modal fade" id="infoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content card-custom border-0">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title fw-bold" id="infoModalTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body small p-4" id="infoModalBody"></div>
+                <div class="modal-footer border-top-0 p-3">
+                    <button type="button" class="btn btn-pup btn-sm" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-4 mt-5 border-top small">
+        <p class="mb-1">Polytechnic University of the Philippines • Library Management System (Biñan Campus)</p>
+        <p class="mb-0">© 2026 All Rights Reserved</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="data.js"></script>
+    <script>
+        // Already signed in? Go straight to the dashboard.
+        if (localStorage.getItem('pup_logged_in') && localStorage.getItem('pup_user_role')) {
+            location.href = 'dashboard.html';
+        }
+
+        const $ = s => document.getElementById(s);
+        const infoModal = new bootstrap.Modal($('infoModal'));
+        const signUpModal = new bootstrap.Modal($('signUpModal'));
+
+        // Theme
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-bs-theme', theme);
+            localStorage.setItem('pup_theme', theme);
+            $('themeIcon').className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        }
+        applyTheme(localStorage.getItem('pup_theme') || 'light');
+        $('themeToggleBtn').addEventListener('click', () => {
+            applyTheme(document.documentElement.getAttribute('data-bs-theme') === 'light' ? 'dark' : 'light');
+        });
+
+        // Role detection from ID (purely a hint; the stored account decides the real role)
+        function roleHint(raw) {
+            const v = raw.trim().toUpperCase();
+            if (!v) return '';
+            if (/^FAC-/.test(v)) return 'Faculty account detected';
+            if (/^LIB-/.test(v)) return 'Library staff account detected';
+            if (/^\d{4}-\d{5}-BN-\d$/.test(v)) return 'Student account detected';
+            return 'Enter a valid PUP ID';
+        }
+        $('userIdInput').addEventListener('input', e => $('roleHint').textContent = roleHint(e.target.value));
+        $('suId').addEventListener('input', e => $('suRoleHint').textContent = roleHint(e.target.value));
+
+        function showError(el, msg) { el.textContent = msg; el.classList.remove('d-none'); }
+        function clearError(el) { el.classList.add('d-none'); }
+
+        // Single login form for everyone
+        $('loginForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const err = $('formFeedback');
+            const id = $('userIdInput').value.trim();
+            const pw = $('passwordInput').value.trim();
+            const email = $('emailInput').value.trim();
+            if (!id) return showError(err, 'Please enter your ID number.');
+            if (!pw) return showError(err, 'Please enter your password.');
+            if (!email) return showError(err, 'Please enter your email address.');
+
+            const res = LibraryDB.login(id, pw);
+            if (!res.success) return showError(err, res.message);
+
+            clearError(err);
+            localStorage.setItem('pup_logged_in', res.user.id);
+            localStorage.setItem('pup_user_role', res.user.role);
+            localStorage.setItem('pup_user_name', res.user.name);
+            localStorage.setItem('pup_user_email', res.user.email || email);
+            location.href = 'dashboard.html';
+        });
+
+        // Sign up with confirm password and duplicate-ID check
+        $('openSignUpModal').addEventListener('click', e => { e.preventDefault(); signUpModal.show(); });
+
+        $('signUpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const err = $('suFeedback');
+            const res = LibraryDB.register({
+                name: $('suName').value,
+                id: $('suId').value,
+                email: $('suEmail').value,
+                password: $('suPassword').value,
+                confirm: $('suConfirm').value
+            });
+            if (!res.success) return showError(err, res.message);
+            clearError(err);
+            signUpModal.hide();
+            $('signUpForm').reset();
+            $('suRoleHint').textContent = '';
+            $('userIdInput').value = '';
+            $('infoModalTitle').textContent = '✅ Account created';
+            $('infoModalBody').textContent = `Your ${res.role} account is ready. Sign in with your ID and password.`;
+            infoModal.show();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+:root {
+    --pup-maroon: #800000 !important;
+    --pup-maroon-hover: #600000 !important;
+    --bg-light: #F8F9FA;
+    --card-bg-light: #FFFFFF;
+    --text-dark: #18181C;
+    --border-light: #E5E0D8;
+}
+
+[data-bs-theme="dark"] {
+    --pup-maroon: #800000 !important;
+    --pup-maroon-hover: #A00000 !important;
+    --bg-light: #121214;
+    --card-bg-light: #1A1C23;
+    --text-dark: #FBF9F5;
+    --border-light: #2D323E;
+}
+
+body {
+    background-color: var(--bg-light) !important;
+    color: var(--text-dark) !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.text-maroon {
+    color: #800000 !important;
+}
+
+[data-bs-theme="dark"] .text-maroon {
+    color: #FF6B6B !important;
+}
+
+.brand-title {
+    color: var(--text-dark);
+}
+
+.search-box-container {
+    width: 100%;
+    max-width: 320px;
+}
+
+.nav-sub-link {
+    color: var(--text-dark);
+    text-decoration: none;
+    padding-bottom: 4px;
+    transition: color 0.2s ease;
+}
+
+.nav-sub-link:hover, .nav-sub-link.active {
+    color: #800000 !important;
+    border-bottom: 2px solid #800000;
+}
+
+[data-bs-theme="dark"] .nav-sub-link:hover, 
+[data-bs-theme="dark"] .nav-sub-link.active {
+    color: #FF6B6B !important;
+    border-bottom-color: #FF6B6B;
+}
+
+.card-custom {
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    background-color: var(--card-bg-light);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.btn-pup {
+    background-color: #800000 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.btn-pup:hover {
+    background-color: #600000 !important;
+    color: #FFFFFF !important;
+}
+
+.theme-circle-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification-card {
+    width: 300px;
+    background-color: var(--card-bg-light);
+    border: 1px solid var(--border-light);
+    z-index: 1050;
+}
+
+.tracking-wider {
+    letter-spacing: 0.5px;
+}
